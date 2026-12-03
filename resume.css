@@ -1,0 +1,125 @@
+:root {
+    --dec: #d90059;
+    --bg: white;
+    --txt: black;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--txt);
+    font-family: sans-serif;
+    margin: 0;
+    line-height: 1.5;
+}
+
+main {
+    display: grid;
+    grid-template-rows: repeat(6, auto);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+    width: 60%;
+    margin: 0 auto;
+    min-width: 0;
+    padding: 25px 0;
+}
+
+.heading {
+    display: grid;
+    grid-template-rows: repeat(3, auto);
+    justify-items: center;
+    text-align: center;
+}
+
+.contact {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 1.5vw, 15px);
+    font-size: clamp(11px, 2.5vw, 16px);
+    white-space: nowrap;
+}
+
+.contact_info {
+    margin: 0;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+.link_button {
+    display: inline-block;
+    background: var(--dec);
+    color: white;
+    border-radius: 10px;
+    padding: clamp(5px, 1vw, 10px) clamp(6px, 2vw, 20px);
+    text-decoration: none;
+}
+
+.download_button {
+    margin-top: 15px;
+    background: transparent;
+    color: var(--dec);
+    border: 1px solid var(--dec);
+    font-size: clamp(11px, 2.5vw, 16px);
+}
+
+.section_title {
+    color: var(--dec);
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 768px) {
+    main {
+        width: 80%;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    main {
+        width: 90%;
+    }
+}
+
+@media print {
+    body {
+        min-height: auto;
+        background: white;
+        color: black;
+        font-size: 11pt;
+        line-height: 1.2;
+    }
+
+    main {
+        display: block;
+        width: 100%;
+        padding: 0;
+    }
+
+    .section_title {
+        color: black;
+        break-after: avoid;
+    }
+
+    .contact {
+        font-size: 10pt;
+        flex-wrap: wrap;
+        white-space: normal;
+    }
+
+    .link_button {
+        background: none;
+        color: black;
+        padding: 0;
+    }
+
+    .resume_section {
+        break-inside: avoid;
+    }
+
+    a[download] {
+        display: none;
+    }
+}
